@@ -21,7 +21,7 @@ from opencc import OpenCC  # noqa: E402
 
 S2HK = OpenCC("s2hk")
 HK = [("看房", "睇樓"), ("房產", "物業"), ("説", "說"), ("裏", "裡")]
-V = "6"  # cache-bust: bump on every CSS/JS change
+V = "8"  # cache-bust: bump on every CSS/JS change
 
 # ---------------------------------------------------------------- languages
 LANGS = [
@@ -123,7 +123,8 @@ TXT = {
     "skip": L("Skip to content", "跳到正文"),
     "concept": L(f'Redesign concept. Not the official Knights Properties website. <a href="{OFFICIAL}" rel="noopener">Visit the real site</a>',
                  f'重新设计概念，并非 Knights Properties 官方网站。<a href="{OFFICIAL}" rel="noopener">前往官方网站</a>'),
-    "by": L(f'Designed by <a href="{UXC}" rel="noopener">UX CIRCLES ↗</a>', f'由 <a href="{UXC}" rel="noopener">UX CIRCLES ↗</a> 设计'),
+    "by": L(f'<span class="concept-long">Designed by </span><a href="{UXC}" rel="noopener">UX CIRCLES ↗</a>', f'<span class="concept-long">由 </span><a href="{UXC}" rel="noopener">UX CIRCLES ↗</a><span class="concept-long"> 设计</span>'),
+    "short": L(f'<a href="{OFFICIAL}" rel="noopener">Not the official site</a>', f'<a href="{OFFICIAL}" rel="noopener">非官方网站</a>'),
     "tag": L("Lettings &amp; property sales · Nine Elms", "伦敦物业买卖及出租"),
     "menu": L("Menu", "菜单"),
     "call": L("Call", "致电"),
@@ -197,7 +198,7 @@ def header(lang, page, base, pre):
         for k, lab in NAV)
     return f"""<body>
 <a class="skip" href="#main">{t(TXT["skip"], lang)}</a>
-<div class="concept"><div class="wrap"><p><span class="concept-tag">Concept / 概念</span>{t(TXT["concept"], lang)}</p><p class="concept-by">{t(TXT["by"], lang)}</p></div></div>
+<div class="concept"><div class="wrap"><p><span class="concept-tag"><span class="concept-long">Concept / 概念</span><span class="concept-short">{t(L("Concept", "概念"), lang)}</span></span><span class="concept-long">{t(TXT["concept"], lang)}</span><span class="concept-short">{t(TXT["short"], lang)}</span></p><p class="concept-by">{t(TXT["by"], lang)}</p></div></div>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="{pre}./">{mark(label="Knights Properties")}<span><b>KNIGHTS PROPERTIES</b><small>{t(TXT["tag"], lang)}</small></span></a>
 <nav aria-label="{t(L('Main', '主菜单'), lang)}"><ul class="nav">{nav}</ul></nav>

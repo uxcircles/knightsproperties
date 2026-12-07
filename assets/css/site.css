@@ -60,7 +60,15 @@ p+p{margin-top:.8em}
 .concept a{color:#fff;text-underline-offset:3px}
 .concept p{margin:0}
 .concept-by{white-space:nowrap}
-@media (max-width:600px){.concept{font-size:12px}.concept .wrap{gap:4px 12px}}
+.concept-short{display:none}
+@media (max-width:640px){
+  .concept .wrap{flex-wrap:nowrap;gap:10px;padding-top:7px;padding-bottom:7px}
+  .concept p{white-space:nowrap;display:flex;align-items:center;min-width:0}
+  .concept-long{display:none}
+  .concept-short{display:inline}
+  .concept-by{flex:none}
+}
+@media (max-width:360px){.concept-tag{letter-spacing:.02em;margin-right:6px}.concept{font-size:12px}}
 
 /* ---------- header ---------- */
 .site-head{position:sticky;top:0;z-index:60;background:var(--night);color:#fff;border-bottom:1px solid var(--line-dark)}
